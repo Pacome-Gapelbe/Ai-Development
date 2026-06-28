@@ -1,0 +1,32 @@
+# Environment files with API keys
+.env
+.env.*
+.env.local
+.env.*.local
+secrets.json
+config/secrets.yaml
+api_key.txt
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Jupyter Notebook Caches
+.ipynb_checkpoints/
+
+# Local Model files and datasets
+*.pkl
+*.pth
+*.bin
+models/
+data/
+usage_data/
+
+# Python Python Caches
+__pycache__/
+*.pyc
+
+# IDE Settings
+.vscode/
+.idea/
