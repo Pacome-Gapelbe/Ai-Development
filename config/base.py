@@ -11,6 +11,7 @@ class BaseConfig:
     FREQUENCY_PENALTY = 0.0 
     PRESENCE_PENALTY = 0.0 
     # Provider-specific models
+    CHATGPT_MODEL = "gpt-4o-mini"
     GEMINI_MODEL = "gemini-2.5-flash"
     GROQ_MODEL = "qwen/qwen3.6-27b"
     DEFAULT_MODEL = None  # Override in subclass 

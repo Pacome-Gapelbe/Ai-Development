@@ -3,8 +3,9 @@ from decimal import Decimal
 from google import genai
 from google.genai import types
 from google.api_core.exceptions import GoogleAPIError
+from openai import OpenAI
 from groq import Groq, GroqError
-from utils import UsageTracker
+from utils import UsageTracker, calculate_cost
 import dotenv
 from config import config
 
@@ -15,6 +16,40 @@ dotenv.load_dotenv()
 client = genai.Client()
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 tracker = UsageTracker()
+
+
+openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+
+def generate_openai_response(prompt: str):
+    try:
+        response = openai_client.chat.completions.create(
+            model=config.CHATGPT_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=config.TEMPERATURE,
+            max_tokens=config.MAX_TOKENS
+        )
+        
+        # Access usage tokens from OpenAI's response structure
+        prompt_tokens = response.usage.prompt_tokens
+        completion_tokens = response.usage.completion_tokens
+        
+      
+        call_cost = calculate_cost(prompt_tokens, completion_tokens)
+        
+        tracker.log_usage(
+            provider="openai",
+            model=config.CHATGPT_MODEL,
+            tokens_in=prompt_tokens,
+            tokens_out=completion_tokens,
+            cost=call_cost
+        )
+        
+        return response.choices[0].message.content
+        
+    except Exception as e:
+        print(f"OpenAI API Error handled: {e}")
+        raise
 
 def generate_gemini_response(prompt: str):
     try:
@@ -105,6 +140,6 @@ if __name__ == "__main__":
     else:
         print("Running in Production Mode")
         prompt = "Explain what an API is in simple terms."
-        print("\n=== Generating Groq Response ===")
-        groq_response = generate_groq_response(prompt)
-        print("Groq Response:", groq_response)
+        print("\n=== Generating OpenAI Response ===")
+        openai_response = generate_openai_response(prompt)
+        print("OpenAI Response:", openai_response)

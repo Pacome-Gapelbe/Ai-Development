@@ -2,10 +2,10 @@ from .base import BaseConfig
 class ProductionConfig(BaseConfig): 
     """Production-specific settings""" 
     # Use best models in production
-    DEFAULT_MODEL = "qwen/qwen3.6-27b"  # For Gemini
     
 
-    FALLBACK_MODEL = "gpt-4o-mini"  # Fallback for errors
+    DEFAULT_MODEL = "gpt-4o-mini"  # Fallback for errors
+    FALLBACK_MODEL = "qwen/qwen3.6-27b"  # For Gemini
     # Higher limits for real usage
     MAX_TOKENS = 2000
     MAX_CONTEXT_LENGTH = 8000

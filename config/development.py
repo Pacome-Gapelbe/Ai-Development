@@ -4,7 +4,8 @@ from .base import BaseConfig
 class DevelopmentConfig(BaseConfig): 
     """Development-specific settings""" 
     # Use cheaper models in development
-    DEFAULT_MODEL = "qwen/qwen3.6-27b"  # For Groq
+
+    DEFAULT_MODEL = "gpt-4o-mini"  # For Groq
     GROQ_MODEL = "qwen/qwen3.6-27b"
     FALLBACK_MODEL = "gpt-4o-mini"
     # Conservative limits
